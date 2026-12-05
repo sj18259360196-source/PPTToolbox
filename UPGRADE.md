@@ -1,6 +1,6 @@
 # PPT Toolbox 升级说明
 
-Windows 日常升级使用版本与更新页，或运行 Releases 页面已发布的完整 Setup 安装包。当前公开稳定版为 [1.31.26](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.26)，Mac Apple Silicon 继续使用独立的 1.30.3 测试版。Windows 1.31.30 正在准备公开发行，当前没有对应的公开下载。版本与校验规则见[版本与更新](manager_docs/VERSIONS.md)。
+Windows 可在 **版本与更新** 页升级，也可从 [1.31.31 正式发行页](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.31) 下载完整 Setup。手动下载后用同页的 `SHA256SUMS.txt` 核对。Mac Apple Silicon 继续使用独立的 1.30.3 测试版。
 
 安装程序保留已有程序位置、管理数据、项目目录、授权及用户覆盖，并在管理数据的 application-updates 中保存恢复材料。有活动任务、写入锁或结果未知的调用时先处理原任务，等待安装条件满足。不要手工复制 Skill 目录代替正式升级，也不要把 dist/stage 预览当作日常安装。
 

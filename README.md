@@ -1,20 +1,18 @@
 # PPT Toolbox
 
-本地 PPT 与矢量项目工具箱，为制作 Agent 提供受管工具，集中管理项目、参考文件、制作过程和交付文件。Windows 公开稳定版为 1.31.26，Mac Apple Silicon 独立测试版为 1.30.3。
+本地 PPT 与矢量项目工具箱，为制作 Agent 提供受管工具，集中管理项目、参考文件、制作过程和交付文件。Windows 公开稳定版为 1.31.31，Mac Apple Silicon 独立测试版为 1.30.3。
 
 本仓库提供安装包、发行说明、更新清单、校验文件和必要的第三方许可材料。新版应用源码在私有仓库维护。
-
-Windows 1.31.30 已完成本机安装检查，正在准备公开发行。该版本暂未提供公开安装包，软件内自动更新仍使用下表中的稳定版。
 
 ## 下载
 
 | 平台 | 版本 | 安装包 | 使用范围 |
 | --- | --- | --- | --- |
-| Windows x64 | 1.31.26 | [下载 Setup](https://github.com/sj18259360196-source/PPTToolbox/releases/download/v1.31.26/PPTToolbox-1.31.26-Setup.exe) | Windows 稳定渠道，桌面管理、制作 Agent 接入与 Windows PowerPoint 工具 |
+| Windows x64 | 1.31.31 | [下载 Setup](https://github.com/sj18259360196-source/PPTToolbox/releases/download/v1.31.31/PPTToolbox-1.31.31-Setup.exe) | Windows 稳定渠道，桌面管理、制作 Agent 接入与 Windows PowerPoint 工具 |
 | macOS Apple Silicon | 1.30.3 测试版 | [下载 DMG](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/PPTToolbox-1.30.3-arm64-trial.dmg) | macOS 14 及以上，临时签名、未公证，手动安装更新 |
 | macOS Intel | 暂无安装包 | 暂未发布 | 等待构建与验证 |
 
-[Windows 1.31.26 发行说明](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.26) · [SHA-256 校验文件](https://github.com/sj18259360196-source/PPTToolbox/releases/download/v1.31.26/SHA256SUMS.txt) · [所有版本](https://github.com/sj18259360196-source/PPTToolbox/releases)
+[Windows 1.31.31 发行说明](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.31) · [SHA-256 校验文件](https://github.com/sj18259360196-source/PPTToolbox/releases/download/v1.31.31/SHA256SUMS.txt) · [所有版本](https://github.com/sj18259360196-source/PPTToolbox/releases)
 
 [Mac 1.30.3 测试版说明](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.30.3-20261025) · [Mac 测试与反馈](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/MACOS_TESTING.md)
 
@@ -22,7 +20,7 @@ Windows 1.31.30 已完成本机安装检查，正在准备公开发行。该版�
 
 ### Windows
 
-1. 从上表下载 `PPTToolbox-1.31.26-Setup.exe`。
+1. 从上表下载 `PPTToolbox-1.31.31-Setup.exe`。
 2. 双击运行，选择安装位置并完成安装。升级时可直接安装新版，软件会沿用已保存的数据、项目位置、设置和授权。
 3. 启动 PPT Toolbox，从顶部的**新手教程**开始操作。
 
@@ -44,7 +42,7 @@ npm 是 Node.js 的包管理工具。本项目中的 npm 用于桌面端的开�
 
 ## 第一次制作 PPT
 
-以下按 Windows 1.31.26 的界面说明。先准备参考图片和一个能访问本机 MCP 或运行本机命令的 Agent，例如 Codex、Claude Code、CodeBuddy 或 Qoder。
+以下按 Windows 1.31.31 的界面说明。先准备参考图片和一个能访问本机 MCP 或运行本机命令的 Agent，例如 Codex、Claude Code、CodeBuddy 或 Qoder。
 
 1. **接入 Agent**。点击左侧 **Agent 接入**，在上方点击 **复制通用接入提示词**，粘贴到 Agent 对话并发送。等 Agent 返回连接结果后，可在工具箱中点击 **检查接入结果**。下方的整理助手为可选功能，第一次制作无需配置助手 API。
 2. **保存项目目录**。进入 **制作准备 → 修改目录设置**，点击项目目录旁的 **浏览**，选择用于长期存放 PPT 项目的文件夹，再点击 **保存设置**。参考图、制作版本、预览和交付文件会归入各自的项目文件夹。
@@ -62,28 +60,11 @@ npm 是 Node.js 的包管理工具。本项目中的 npm 用于桌面端的开�
 
 **卡在某一步时**，新手教程中的关键操作可以单独跳过，结束页会保留待处理项，之后可重试或交给 Agent 排查。底部可跳过整个教程，并选择下次不再提示；需要重看时点击顶部 **新手教程**。素材库和经验库可在后续制作中逐步熟悉，完整操作见 [使用说明](manager_docs/USER_GUIDE.md)。
 
-## Windows 1.31.26
+## Windows 1.31.31
 
-参考图标注与制作选路新增组件功能、后期修改和替换需求的判断，再按极速版、标准版和精修版选择实现方式。
+滚动时顶部导航保持可见。经验库和素材库先显示 24 条，统计和详情按需读取，搜索继续覆盖全库。工具与指令页先呈现目录，打开条目后再读取详情。
 
-- 普通文字优先保持可编辑。精修版进一步拆分可近似的装饰标题、图标底座和矢量图形；特殊书法与场景中的文字按组件用途保留图片。
-- 精修版优先把需要替换的照片独立出来，遮罩、渐变和装饰按能力分别处理。复杂曲面玻璃、插画和透明效果采用独立图片或透明 PNG。
-- 表格与数据图表继续沿用现行原生制作规则。新规则随新签发的任务指令生效，历史项目保留原冻结要求。
-- 保留近期 Windows 更新中的项目交付、空间清理进度和恢复优化。安装检查能够识别已退出的本机管理进程留下的标记。
-
-安装包已在本机完成正式升级和文件校验，原有项目、设置、授权及数据位置保留。实际生图和 PowerPoint 视觉效果仍按具体项目验收。
-
-本次仅更新 Windows x64 稳定版，Mac Apple Silicon 1.30.3 测试版保持不变。公开资产包含安装包、签名更新清单、校验文件及第三方许可材料，应用源码在私库维护。
-
-## Windows 1.31.30 准备进展
-
-本轮改进集中在制作后的返修、版本选择与安装恢复。
-
-- 返修继续使用同一项目，区分已保存草稿、当前制作候选和历史交付，按所选文件打开 PPT。
-- 新版本尚未生成预览时，保留它的入口并显示预览状态，避免旧交付图代替当前版本。
-- 完整 Setup 加入首次安装续装与升级中断恢复；恢复时核对文件和备份，遇到冲突保留现场。
-
-该版本已在维护者电脑完成完整 Setup 升级、文件校验和隔离项目的 Office 预览检查。多版本查询速度和升级后的 Agent 重连体验仍待改进。正式公开包与下载地址将在发行核验完成后更新，详情见[版本与更新](manager_docs/VERSIONS.md)。
+从 1.31.26 升级后，可在原项目里继续返修，按版本打开草稿、当前候选或历史交付。完整 Setup 支持首次安装续装和升级中断恢复。
 
 ## 输出和验收范围
 
@@ -100,7 +81,7 @@ Windows 可在 **版本与更新** 页检查、下载并安装新版。下载后
 发行页提供 `SHA256SUMS.txt`。下载后，可在 PowerShell 中核对 Windows 安装包的摘要。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\PPTToolbox-1.31.26-Setup.exe"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\PPTToolbox-1.31.31-Setup.exe"
 ```
 
 Mac 可在终端中核对 DMG 的摘要。

@@ -2,7 +2,7 @@
 
 ## 安装
 
-Windows 当前公开稳定版是 [1.31.26](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.26)。下载完整 Setup，先按同页 `SHA256SUMS.txt` 核对，再运行安装。Windows 1.31.30 正在准备公开发行，暂未提供公开安装包。升级后在界面版本、CLI 或 MCP 中核对实际程序与数据位置。
+Windows 当前公开稳定版为 [1.31.31](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.31)。下载完整 Setup，用同页的 `SHA256SUMS.txt` 核对后安装。升级后可在软件的 **版本与更新** 页核对版本，并通过 CLI 或 MCP 核对程序和数据位置。
 
 从本项目 Releases 选择实际已发布的 Setup 安装包，并按对应发行说明安装。公开下载版本以实际发行条目为准。应用源码由私有仓库维护。默认只为当前 Windows 用户安装，不需要管理员权限，安装时可选择程序、管理数据与默认项目目录，并创建开始菜单入口。桌面快捷方式可选。
 
