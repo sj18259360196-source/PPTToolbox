@@ -9,4 +9,8 @@
 
 在 Windows 的 **版本与更新** 页检查新版，或下载完整 Setup 并用同页的 `SHA256SUMS.txt` 核对。安装器未使用 Windows 发布者证书，系统可能显示未知发布者。软件内更新会验证发行清单的签名和安装包的 SHA-256。
 
-本次提供 Windows x64 安装包。Mac Apple Silicon 继续使用独立的 1.30.3 测试版。
+## PPT Toolbox 1.31.30 · Mac Apple Silicon
+
+[下载 Mac 测试版与校验文件](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.31.30-20261212) · [安装与权限说明](manager_docs/MACOS_TRIAL.md)
+
+适用于 M 系列 Mac 和 macOS 14 及以上。修复极速版验收配置遗漏和图片编辑时的渐变误报。首次使用时受管执行默认关闭。使用临时签名、未公证，需要手动更新。PowerPoint 页图导出需要访问预览缓存；权限不足时请检查副本，不要重复提交编辑。

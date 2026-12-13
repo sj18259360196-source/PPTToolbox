@@ -1,20 +1,22 @@
 # PPT Toolbox
 
-本地 PPT 与矢量项目工具箱，为制作 Agent 提供受管工具，集中管理项目、参考文件、制作过程和交付文件。Windows 公开稳定版为 1.31.31，Mac Apple Silicon 独立测试版为 1.30.3。
+PPT Toolbox 把参考图、制作提示词、可编辑的 PowerPoint 文件和修订记录放在同一个本地项目里。你可以用制作 Agent 从参考图生成幻灯片，再用 PowerPoint 核对文字、表格和图片；也可以单独建立矢量项目。
 
 本仓库提供安装包、发行说明、更新清单、校验文件和必要的第三方许可材料。新版应用源码在私有仓库维护。
 
-## 下载
+## 选择安装包
+
+Windows 和 Mac 分开发行。M 系列 Mac 请下载下表的 DMG，不要使用 GitHub 标记为 Latest 的 Windows 安装程序。
 
 | 平台 | 版本 | 安装包 | 使用范围 |
 | --- | --- | --- | --- |
 | Windows x64 | 1.31.31 | [下载 Setup](https://github.com/sj18259360196-source/PPTToolbox/releases/download/v1.31.31/PPTToolbox-1.31.31-Setup.exe) | Windows 稳定渠道，桌面管理、制作 Agent 接入与 Windows PowerPoint 工具 |
-| macOS Apple Silicon | 1.30.3 测试版 | [下载 DMG](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/PPTToolbox-1.30.3-arm64-trial.dmg) | macOS 14 及以上，临时签名、未公证，手动安装更新 |
+| macOS Apple Silicon | 1.31.30 测试版 | [下载 DMG](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.31.30-20261212/PPTToolbox-1.31.30-arm64-trial.dmg) | macOS 14 及以上，临时签名、未公证，手动安装更新 |
 | macOS Intel | 暂无安装包 | 暂未发布 | 等待构建与验证 |
 
 [Windows 1.31.31 发行说明](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.31) · [SHA-256 校验文件](https://github.com/sj18259360196-source/PPTToolbox/releases/download/v1.31.31/SHA256SUMS.txt) · [所有版本](https://github.com/sj18259360196-source/PPTToolbox/releases)
 
-[Mac 1.30.3 测试版说明](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.30.3-20261025) · [Mac 测试与反馈](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/MACOS_TESTING.md)
+[Mac 1.31.30 测试版说明](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.31.30-20261212) · [Mac 测试与反馈](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.31.30-20261212/MACOS_TESTING.md)
 
 ## 安装
 
@@ -28,11 +30,11 @@
 
 ### Mac Apple Silicon 测试版
 
-1. 确认使用 M 系列 Mac，系统为 macOS 14 或更新版本。
-2. 从上表下载 DMG，打开后把 PPT Toolbox 拖入 Applications。
-3. 启动应用，按 [Mac 测试说明](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/MACOS_TESTING.md) 完成接入与测试。
+1. 确认是 M 系列 Mac，系统为 macOS 14 或更新版本。下载 DMG，按本页末尾的命令核对 SHA-256。
+2. 退出旧版并备份，打开 DMG，将应用拖入“应用程序”。推出磁盘映像后再启动。测试版临时签名、未公证，需手动更新。若系统阻止启动，参阅 [Mac 安装指南](manager_docs/MACOS_TRIAL.md)。
+3. 首次试用请新建空项目。Mac 新配置默认关闭受管执行；接入可信 Agent 后按需开启。原生预览和编辑需要本机 PowerPoint，部分 Windows COM 工具不可用。详见[平台对照](manager_docs/PLATFORM_SUPPORT.md)。
 
-Mac 当前为独立的 1.30.3 测试版，使用临时签名，尚未经过 Apple 公证，采用手动下载安装更新。平台能力见 [功能对照](manager_docs/PLATFORM_SUPPORT.md)。
+**预览限制：** 在 macOS 15.7.3 和 PowerPoint 16.102.2 上，测试副本编辑、裁切及保存重开通过，但访问预览缓存超时，未生成 PDF 和 PNG。依赖页图审核的项目可能无法完成。升级前请保留旧应用，并用副本测试。
 
 ### 关于 npm 和命令行安装
 
@@ -42,7 +44,7 @@ npm 是 Node.js 的包管理工具。本项目中的 npm 用于桌面端的开�
 
 ## 第一次制作 PPT
 
-以下按 Windows 1.31.31 的界面说明。先准备参考图片和一个能访问本机 MCP 或运行本机命令的 Agent，例如 Codex、Claude Code、CodeBuddy 或 Qoder。
+以下以 Windows 1.31.31 为例。Mac 用户先完成上面的权限检查。先准备参考图片和一个能访问本机 MCP 或运行本机命令的 Agent，例如 Codex、Claude Code、CodeBuddy 或 Qoder。
 
 1. **接入 Agent**。点击左侧 **Agent 接入**，在上方点击 **复制通用接入提示词**，粘贴到 Agent 对话并发送。等 Agent 返回连接结果后，可在工具箱中点击 **检查接入结果**。下方的整理助手为可选功能，第一次制作无需配置助手 API。
 2. **保存项目目录**。进入 **制作准备 → 修改目录设置**，点击项目目录旁的 **浏览**，选择用于长期存放 PPT 项目的文件夹，再点击 **保存设置**。参考图、制作版本、预览和交付文件会归入各自的项目文件夹。
@@ -68,7 +70,7 @@ npm 是 Node.js 的包管理工具。本项目中的 npm 用于桌面端的开�
 
 ## 输出和验收范围
 
-SVG 保留矢量对象和文字，文字依赖接收电脑上的字体。PNG 用于查看预览。Illustrator 兼容选项输出 SVG，原生 AI 与 CDR 导出尚未实现。EPS 仅支持不透明纯色路径，PSD 使用像素图层。Windows 矢量 PDF 的适用范围以随包工具与当前任务返回的能力为准；Mac 1.30.3 内置 PDF 1.4 实色路径导出，明确拒绝文字、渐变和不支持的组合透明度。
+SVG 保留矢量对象和文字，文字依赖接收电脑上的字体。PNG 用于查看预览。Illustrator 兼容选项输出 SVG，原生 AI 与 CDR 导出尚未实现。EPS 仅支持不透明纯色路径，PSD 使用像素图层。Windows 矢量 PDF 的适用范围以随包工具与当前任务返回的能力为准；Mac 1.31.30 内置 PDF 1.4 实色路径导出，明确拒绝文字、渐变和不支持的组合透明度。
 
 导出、结构检查、Agent 看图声明与目标编辑器的打开编辑分别记录。文件生成成功不能证明 Adobe、CorelDRAW 或其他编辑器已经验收。矢量入口关闭后，已有项目仍可查看、整理和管理文件；重新制作须开启入口并满足权限条件。
 
@@ -87,10 +89,10 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\PPTToolbox-1.31.31-
 Mac 可在终端中核对 DMG 的摘要。
 
 ```sh
-shasum -a 256 "$HOME/Downloads/PPTToolbox-1.30.3-arm64-trial.dmg"
+shasum -a 256 "$HOME/Downloads/PPTToolbox-1.31.30-arm64-trial.dmg"
 ```
 
-将输出结果与对应发行页的 `SHA256SUMS.txt` 比较；文件不在默认下载目录时，替换命令中的路径。Mac 使用 [测试版发行页](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.30.3-20261025) 的校验文件。Mac 版本的原生编辑、渲染和待适配范围见 [测试说明](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/MACOS_TESTING.md)。
+将输出结果与对应发行页的 `SHA256SUMS.txt` 比较；文件不在默认下载目录时，替换命令中的路径。Mac 使用 [测试版发行页](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.31.30-20261212) 的校验文件。Mac 版本的原生编辑、渲染和待适配范围见 [测试说明](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.31.30-20261212/MACOS_TESTING.md)。
 
 ## 历史源码与反馈
 

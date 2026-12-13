@@ -1,22 +1,24 @@
-# macOS Apple Silicon 1.30.3 测试版
+# 在 Mac 上安装 PPT Toolbox 1.31.30
 
-本测试版适用于 M 系列 Mac，系统要求为 macOS 14 或更新版本。安装包使用临时签名，尚未经过 Apple 公证，采用手动下载安装。下载入口为 [GitHub 测试版](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.30.3-20261025)。
+适用于 Apple Silicon（M 系列）和 macOS 14 及以上。Intel 暂无安装包。应用自带 Python 和 Electron；使用原生编辑与预览还需安装 Microsoft PowerPoint。
 
-本版从当前 1.30.3 源码构建，包含制作准备页、PPT 与矢量项目管理、矢量版本及运行路径、逐格式导出记录、助手摘要和现行制作说明。具体格式能力以本机检查结果为准。已在 Apple M4、macOS 15.7.3、PowerPoint 16.102.2 上验证副本编辑、裁切、保存重开，以及 PowerPoint PDF 经 PDFium 生成 PNG 的流程。直接原生 PNG 保存仍不可用；Mac 文本边界、复杂原生对象、Intel 与跨版本仍未验收，Adobe/Corel 编辑器兼容性须另测。
+1. 在[独立测试版发行页](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.31.30-20261212)下载 [DMG](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.31.30-20261212/PPTToolbox-1.31.30-arm64-trial.dmg) 和 SHA256SUMS.txt。运行下面的命令，比对 DMG 对应的完整摘要。若不同，请勿安装。
+2. 退出旧版工具箱，备份旧应用和重要项目。打开 DMG，将 PPT Toolbox 拖入“应用程序”，推出磁盘映像，从“应用程序”启动。
+3. 此包使用临时签名，未经过 Apple 公证。若 macOS 阻止打开，仅在来源与摘要均已确认后，按系统提示在“系统设置 → 隐私与安全性”中单独允许该应用。不要关闭系统安全保护。受管理设备可能需要管理员批准。
+4. 核对版本、项目位置与原有设置。数据目录为 `~/Library/Application Support/PPTToolbox`，不要删除它。升级采用手动安装，不走 Windows 更新渠道。
 
-## 安装
+```sh
+shasum -a 256 "$HOME/Downloads/PPTToolbox-1.31.30-arm64-trial.dmg"
+```
 
-1. 下载 `PPTToolbox-1.30.3-arm64-trial.dmg` 并打开。
-2. 退出旧版 PPT Toolbox，保留旧应用副本，将新版拖入 Applications。
-3. 从 Applications 启动。若系统拦截未公证应用，尝试打开一次后，到系统设置的隐私与安全性中选择仍要打开。若仍无法启动，保留完整提示或截图用于反馈。
-4. 已有管理数据继续保存在 `~/Library/Application Support/PPTToolbox`。首次启动后核对项目列表、设置和项目保存位置。
+## 第一次试做
 
-## 建议测试顺序
+先在制作准备页设置一个空的项目目录。需要制作 Agent 时，到 Agent 接入页复制接入提示词，交给支持本机命令或 MCP 的客户端。Mac 新配置默认关闭受管执行；确认客户端可信后，在设置中按需开启，并单独确认项目授权。已保存的设置优先。测试版使用包内 Python 直连，外置监督进程需要 Developer ID。
 
-1. 检查启动、窗口名称、主题切换、文件定位和退出后重新启动。
-2. 检查制作准备页的提示词复制、项目编号、制作设置、项目列表和历史版本。
-3. 用新建测试项目检查矢量制作入口、版本选择、运行路径、预览与所需导出格式，记录具体失败步骤和错误原文。
-4. 在 Agent 接入页检查当前客户端和连接结果。临时签名包的外置监督进程仍受正式 Developer ID 要求限制，遇到限制时保留检测结果。
-5. PowerPoint 测试使用演示文稿副本，分别记录打开、保存、重开、属性回读和原生导图结果。
+用一张不含敏感信息的参考图试做。极速版适合先出首版，标准版适合日常制作，精修版适合需要逐项检查的复杂页面。分别新建项目，检查提示词中的档位、交付文件、重开后的可编辑性和页图。精简与完整只改变提示词的展开程度。
 
-反馈请附上应用版本、Mac 芯片、macOS 版本、PowerPoint 版本、操作步骤、预期结果和实际结果。出现错误时保留原文、截图及该次测试的诊断文件，以便继续定位和修改。
+预览需要在 PowerPoint 的缓存中创建临时导出目录。若出现访问其他应用数据的提示，请核对应用来源。无法访问时会停止导出；编辑副本可能已经保存，请先核对副本。不要为了预览关闭系统安全保护。
+
+仅在测试副本上试用 PowerPoint 编辑。首次控制 PowerPoint 时，按系统提示确认自动化权限。页图由 PowerPoint 导出 PDF 后用 PDFium 转为 PNG；不支持直接原生 PNG 导出、精确文本边界测量及部分 Windows COM 编辑。若结果未知，先检查已生成的副本和诊断，不要重复提交写入。
+
+遇到问题请记录 Mac 芯片、系统和 PowerPoint 版本、操作及错误原文。分享前删除项目内容、账户信息和密钥。

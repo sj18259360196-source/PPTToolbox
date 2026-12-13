@@ -1,11 +1,11 @@
 # 版本与更新
 
-Windows 公开稳定版为 1.31.31，Mac Apple Silicon 独立测试版为 1.30.3。
+Windows 公开稳定版为 1.31.31，Mac Apple Silicon 独立测试版为 1.31.30。
 
 | 平台 | 当前公开发行 | 安装与更新 |
 | --- | --- | --- |
 | Windows x64 | [1.31.31](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/v1.31.31) | 完整 Setup，软件内更新核对签名和 SHA-256 |
-| macOS Apple Silicon | [1.30.3 测试版](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.30.3-20261025) | 临时签名、未公证，手动安装 DMG |
+| macOS Apple Silicon | [1.31.30 测试版](https://github.com/sj18259360196-source/PPTToolbox/releases/tag/macos-trial-v1.31.30-20261212) | 临时签名、未公证，手动安装 DMG |
 | macOS Intel | 尚未发布 | 等待构建与验证 |
 
 下载时按对应发行页的附件与 `SHA256SUMS.txt` 核对。源码版本、本机安装版本和公开下载版本分别记录。平台能力见[平台功能对照](PLATFORM_SUPPORT.md)。
@@ -39,7 +39,7 @@ Windows 的版本与更新页提供检查、下载、取消、重试和安装。
 
 安装器尚无 Microsoft Authenticode 发布者证书，Windows 可能显示未知发布者提示。更新清单的签名和文件哈希用于核对发行文件，与 Windows 发布者签名分别检查。
 
-Mac 测试版手动安装更新，步骤见 [Mac 测试说明](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.30.3-20261025/MACOS_TESTING.md)。
+Mac 测试版手动安装更新，步骤见 [Mac 测试说明](https://github.com/sj18259360196-source/PPTToolbox/releases/download/macos-trial-v1.31.30-20261212/MACOS_TESTING.md)。
 
 ## 版本与验证
 
